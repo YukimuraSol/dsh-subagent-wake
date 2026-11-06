@@ -1,0 +1,16 @@
+# dsh-subagent-wake bundle layer.
+#
+# The `id` below IS the settings namespace: @deepseek-ai/dsh-settings keys a
+# namespace by the profile entry id, and lib/client.js spells the same string in
+# SETTINGS_NAMESPACE. Renaming the id here silently orphans the browser card.
+#
+# intervalMs is live-editable from Settings -> Plugins (every Config field is
+# .volatile()), so it can be tuned without a restart.
+
+- insert:
+    - id: subagent-wake
+      name: dsh-subagent-wake
+      config:
+        enabled: true             # master switch; false = a tick does nothing at all
+        intervalMs: 1200000       # 20 minutes between wake checks
+        minRunningChildren: 1     # wake only with at least this many running children

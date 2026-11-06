@@ -1,0 +1,25 @@
+{
+  "name": "dsh-subagent-wake",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Main agent is idle while its subagents still run: wake it on an interval for a status-only report. The wake carries source.kind='schedule', so dsh-modes' multi edit quota is NOT reset.",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
