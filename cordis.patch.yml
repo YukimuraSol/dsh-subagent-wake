@@ -12,4 +12,4 @@
       name: dsh-subagent-wake
       config:
         enabled: true             # master switch; false = a tick does nothing at all
-        intervalMs: 1200000       # 20 minutes of running time per progress check-in
+        intervalMs: 600000      # 10 minutes of running time per progress check-in
