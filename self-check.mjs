@@ -118,7 +118,7 @@ check('tick beat decoupled from the interval', /Math\.min\(TICK_CAP_MS, ms\)/.te
 // 6. The subagents service is not injected: its listings are durable projections
 //    without live Agents. A later edit that reaches for it must fail here first.
 check('does not inject the subagents service',
-  code.includes("ctx.inject(['agents', 'timer']"), true)
+  code.includes("ctx.inject(['agents', timerKey]") && code.includes("'std:timer'"), true)
 check('never calls subagents.listChildren', code.includes('listChildren'), false)
 
 // 7. Event-driven stretch reset on any non-running transition.
